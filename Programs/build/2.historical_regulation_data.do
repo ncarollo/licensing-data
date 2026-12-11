@@ -1,7 +1,7 @@
 * ==============================================================================
-* historical-regulations.do
+* historical_regulation_data.do
 * Build main historical regulation database
-* Last updated on April 9, 2025
+* Last updated on December 11, 2026
 * ============================================================================== 
 
 * Get a list of historical regulation files.
@@ -23,6 +23,10 @@ foreach file in `file_list_sorted' {
   qui save `working', replace
 
 }
+
+* Check that all occupations appear in the metadata file. 
+use occupation code history if history==1 using "$data/Build/occupation_metadata.dta", clear
+merge 1:m occupation code using `working', nogen keep(matched) assert(3) keepusing(occupation code)
 
 * ------------------------------------------------------------------------------
 * Process variables
@@ -246,7 +250,7 @@ keep  code occupation statefip event effective enacted regulated regulation regu
 order code occupation statefip event effective enacted regulated regulation regulation_detail practice title direct agency statewide qualifications levels source dateflag source citation
 sort code statefip enacted
 label data "Historical Regulation Data"
-save "$data/build/historical-regulations.dta", replace
+save "$data/Build/historical_regulation_data.dta", replace
 
 * ============================================================================== 
 * Done

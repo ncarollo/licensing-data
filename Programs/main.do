@@ -1,7 +1,7 @@
 * ==============================================================================
 * main.do
 * Build historical occupational regulation datasets
-* Last updated on April 9, 2025
+* Last updated on December 11, 2026
 * ==============================================================================
 
 /* This code sets up the historical occupational regulation data in Stata format.
@@ -43,10 +43,11 @@ capture ssc install gr0034, replace  // Strings to labels
 
 ! mkdir -p "$data/Build"
 
-do "$programs/build/1.metadata.do"
-do "$programs/build/2.historical-regulations.do"
-do "$programs/build/3.state-panel.do"
-do "$programs/build/4.crosswalk.do"
+do "$programs/build/1.occupation_metadata.do"
+do "$programs/build/2.historical_regulation_data.do"
+do "$programs/build/3.state_regulation_panel.do"
+do "$programs/build/4.secondary_sources.do"
+do "$programs/build/5.crosswalk.do"
 
 * ==============================================================================
 * Done

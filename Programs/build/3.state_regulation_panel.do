@@ -1,7 +1,7 @@
 * ==============================================================================
-* state-panel.do
+* state_regulation_panel.do
 * Reshape the historical regulation data into a balanced panel
-* Last updated on April 9, 2025
+* Last updated on December 11, 2026
 * ==============================================================================
 
 /* This code transforms the historical regulation data into a balanced panel. It
@@ -19,7 +19,7 @@ local end 2020
 * ------------------------------------------------------------------------------
 
 * Construct all state-by-occupation pairs in the data. 
-use "$data/build/historical-regulations.dta", clear
+use "$data/Build/historical_regulation_data.dta", clear
 gcontract code occupation statefip, freq(temp)
 reshape wide temp, i(occupation code) j(statefip)
 reshape long
@@ -39,7 +39,7 @@ save `working', replace
 * ------------------------------------------------------------------------------
 
 * Find the last policy enacted before panel starts.
-use "$data/build/historical-regulations.dta", clear
+use "$data/Build/historical_regulation_data.dta", clear
 egen temp=max(`initial') if `initial'<=`start', by(occupation code statefip)
 drop if `initial' != temp & ! missing(temp)
 replace `initial' = `start' if !missing(temp)
@@ -104,10 +104,11 @@ drop federal
 compress 
 
 * Clean up and save.
+label var year "Year"
 label var statefip "State FIPS code"
 order code occupation statefip year regulated regulation regulation_detail practice title direct agency statewide qualifications levels source dateflag
 label data "State Regulation Panel"
-save "$data/build/state-panel.dta", replace
+save "$data/Build/state_regulation_panel.dta", replace
 
 * ============================================================================== 
 * Done

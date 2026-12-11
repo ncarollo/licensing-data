@@ -1,7 +1,7 @@
 * ==============================================================================
 * crosswalk.do
 * Build crosswalk file for regulated occupations
-* Last updated on April 9, 2025
+* Last updated on December 11, 2026
 * ============================================================================== 
 
 * Read in Excel file. 
@@ -58,7 +58,7 @@ keep  code occupation level soc2010 industry naics2012
 order code occupation level soc2010 industry naics2012
 label data "Historical Regulation Crosswalk (SOC 2010)" 
 sort code soc2010 naics2012
-save "$data/Build/crosswalk.dta", replace
+save "$data/Build/crosswalk_soc2010.dta", replace
 
 * ============================================================================== 
 * Done

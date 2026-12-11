@@ -1,7 +1,7 @@
 * ==============================================================================
-* metadata.do
+* occupation_metadata.do
 * Build metadata file for regulated occupations
-* Last updated on April 9, 2025
+* Last updated on December 11, 2026
 * ============================================================================== 
 
 * Read in Excel file.
@@ -148,8 +148,8 @@ label var history         "Included in historical regulation data"
 
 * Clean up and save.
 order code occupation aggregate_group major_group history
-label data "Occupation Metadata"
-save "$data/Build/metadata.dta", replace
+label data "Occupation metadata"
+save "$data/Build/occupation_metadata.dta", replace
 
 * ============================================================================== 
 * Done
