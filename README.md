@@ -16,9 +16,10 @@ The data posted on this page are subject to revision. If you believe you have fo
 
 ## Citation information
 
-#### If you find this dataset useful, please cite the following paper: 
+The dataset in this repository is also available from the Harvard Dataverse. The preferred data citation is: 
 
-Carollo, Nicholas A. 2026. "Historical Data on Occupational Regulation in the United States: Construction, Measurement, and Interpretation." *Working paper.*  
+Carollo, Nicholas, 2026, "Historical Data on Occupational Regulation in the United States", https://doi.org/10.7910/DVN/NFT7BW, Harvard Dataverse, V1.
+
 
 #### Citation of secondary sources:
 
